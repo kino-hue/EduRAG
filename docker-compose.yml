@@ -1,0 +1,57 @@
+services:
+  edurag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: edurag
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+    volumes:
+      # Persist SQLite and Chroma data across restarts
+      - edurag_data:/app/data
+      # Mount source for hot-reload in development
+      - ./src:/app/src/edurag:ro
+      - ./prompts:/app/prompts:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Optional: local vLLM backend for fully offline operation
+  # vllm:
+  #   image: ghcr.io/mistralai/mistral-finetune:latest
+  #   ports:
+  #     - "8001:8000"
+  #   environment:
+  #     - OPENAI_API_KEY=local-only
+  #   volumes:
+  #     - vllm_model:/model
+  #   command: ["--model", "/model/Mistral-7B-Instruct"]
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: edurag_streamlit
+    command: streamlit run ui/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+    volumes:
+      - edurag_data:/app/data
+      - ./src:/app/src/edurag:ro
+      - ./prompts:/app/prompts:ro
+      - ./ui:/app/ui:ro
+    depends_on:
+      - edurag
+    restart: unless-stopped
+
+volumes:
+  edurag_data:

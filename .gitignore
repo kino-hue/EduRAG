@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# Secrets & config
+config.yaml
+.env
+
+# Data — generated / large files only
+data/chroma_db/
+data/edurag.db
+data/seed_questions.jsonl
+data/eval_queries.jsonl
+
+# Logs
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code (per-project config)
+.claude/
+
+# Screenshots and other local artifacts
+Snipaste_*.png
+
+# Evaluation results (generated)
+evaluation/results/

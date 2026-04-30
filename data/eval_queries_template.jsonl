@@ -1,0 +1,5 @@
+{"query_id":"E001","raw_text":"帮我找一道二次函数顶点坐标的题","intent":"SEARCH","ground_truth_ids":["Q000031","Q000039","Q000004"],"notes":"二次函数顶点直接计算，覆盖配方法求坐标、顶点公式反推参数等"}
+{"query_id":"E002","raw_text":"求曲线在某一点处切线斜率的题","intent":"SEARCH","ground_truth_ids":["Q000008","Q000071"],"notes":"导数几何意义：切线斜率=导数值，关联题目较少"}
+{"query_id":"E003","raw_text":"出 5 道高二数学导数选择题，难度中等","intent":"GENERATE","expected_constraint":{"subject":"数学","grade":"高二","difficulty_min":2,"difficulty_max":4,"question_types":["选择题"],"knowledge_points":["导数"],"count":5},"notes":"约束完整，考察 GENERATE 路径的约束抽取准确性"}
+{"query_id":"E004","raw_text":"来 3 道物理力学题","intent":"GENERATE","expected_constraint":{"subject":"物理","grade":null,"difficulty_min":null,"difficulty_max":null,"question_types":null,"knowledge_points":["力学"],"count":3},"notes":"约束宽松（只指定知识点），考察 MMR 多样性选题能力"}
+{"query_id":"E005","raw_text":"出 2 道高三解析几何解答题，难度 4~5","intent":"GENERATE","expected_constraint":{"subject":"数学","grade":"高三","difficulty_min":4,"difficulty_max":5,"question_types":["解答题"],"knowledge_points":["解析几何"],"count":2},"notes":"难度范围精确，题型明确，考察约束满足率指标"}
